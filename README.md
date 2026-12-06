@@ -36,7 +36,7 @@ Sistem jemuran otomatis berbasis Internet of Things (IoT) menggunakan mikrokontr
 | | Kaki 2 | `GND` | Ground |
 | **Motor Servo 360°** | Merah (`+`) | `VIN` (5V) | Catu daya 5V |
 | | Cokelat/Hitam (`-`) | `GND` | Ground |
-| | Oranye/Kuning (`Signal`) | `GPIO 13` (`D13`) | Sinyal kontrol PWM |
+| | Oranye/Kuning (`Signal`) | `GPIO 18` (`D18`) | Sinyal kontrol PWM |
 
 ---
 
