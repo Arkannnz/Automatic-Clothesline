@@ -1,16 +1,19 @@
 # 👕 Automatic Clothesline (Jemuran Otomatis Berbasis ESP32 & Telegram)
 
-Sistem jemuran otomatis berbasis Internet of Things (IoT) menggunakan mikrokontroler **ESP32** yang terintegrasi dengan **Bot Telegram**. Sistem ini mampu mendeteksi hujan secara otomatis, memantau tingkat kecerahan langit (mendung), melaporkan persentase intensitas hujan, serta memberikan kendali jarak jauh kepada pengguna.
+Sistem jemuran otomatis berbasis Internet of Things (IoT) menggunakan mikrokontroler **ESP32** yang terintegrasi dengan **Bot Telegram**. Sistem ini mampu mendeteksi hujan secara otomatis, memantau tingkat kecerahan langit (mendung maupun cerah kembali), melaporkan persentase intensitas hujan, menjadwalkan penarikan otomatis pada malam hari, serta memberikan kendali jarak jauh kepada pengguna.
 
 ---
 
 ## ✨ Fitur Utama
 * **Proteksi Hujan Otomatis:** Saat sensor mendeteksi air hujan/gerimis, motor servo 360° otomatis menarik jemuran ke dalam ruangan dan mengirimkan laporan persentase intensitas hujan (*Kering / Gerimis / Hujan Deras*) ke Telegram.
-* **Notifikasi Mendung Cerdas:** Saat sensor LDR mendeteksi langit gelap/mendung namun belum turun hujan, sistem tidak langsung menarik jemuran melainkan mengirimkan peringatan terlebih dahulu ke Telegram untuk meminta konfirmasi pengguna.
+* **Notifikasi Mendung & Cerah Cerdas:**
+  * Saat sensor LDR mendeteksi langit gelap/mendung namun belum turun hujan, sistem mengirimkan peringatan terlebih dahulu ke Telegram untuk meminta konfirmasi sebelum menarik jemuran.
+  * Saat cuaca kembali cerah dan tidak hujan (sebelum pukul 18:30 WIB), sistem mengirimkan notifikasi penawaran kepada pengguna apakah jemuran ingin dikeluarkan kembali.
+* **Penjadwalan Otomatis Malam Hari (NTP Real-Time):** Menggunakan sinkronisasi waktu internet zona **WIB (GMT+7)** untuk menarik jemuran masuk secara otomatis tepat pada pukul **18:30 WIB** (setengah 7 malam) demi keamanan pakaian di malam hari.
 * **Kendali & Monitoring Jarak Jauh:** Pengguna dapat mengontrol dan memantau kondisi jemuran kapan saja melalui perintah chat Telegram:
   * `/tarik` — Memasukkan jemuran ke dalam (teduh).
   * `/keluar` — Mengeluarkan jemuran kembali ke luar.
-  * `/status` — Mengecek posisi jemuran, kondisi cahaya, dan persentase intensitas hujan secara *real-time*.
+  * `/status` — Mengecek waktu alat (WIB), posisi jemuran, kondisi cahaya, dan persentase intensitas hujan secara *real-time*.
 
 ---
 
@@ -36,7 +39,7 @@ Sistem jemuran otomatis berbasis Internet of Things (IoT) menggunakan mikrokontr
 | | Kaki 2 | `GND` | Ground |
 | **Motor Servo 360°** | Merah (`+`) | `VIN` (5V) | Catu daya 5V |
 | | Cokelat/Hitam (`-`) | `GND` | Ground |
-| | Oranye/Kuning (`Signal`) | `GPIO 18` (`D18`) | Sinyal kontrol PWM |
+| | Oranye/Kuning (`Signal`) | `GPIO 18` (`D18`) | Sinyal kontrol PWM (50Hz) |
 
 ---
 
@@ -45,6 +48,8 @@ Sebelum mengunggah kode ke ESP32, pastikan telah menginstal *library* berikut me
 1. **`UniversalTelegramBot`** *(by Brian Lough)*
 2. **`ArduinoJson`** *(by Benoit Blanchon)*
 3. **`ESP32Servo`** *(by Kevin Harrington / John K. Bennett)*
+
+*(Catatan: Library `WiFi.h`, `WiFiClientSecure.h`, dan `time.h` sudah tersedia secara bawaan pada paket board ESP32).*
 
 ---
 
@@ -57,5 +62,5 @@ Sebelum mengunggah kode ke ESP32, pastikan telah menginstal *library* berikut me
    #define BOTtoken "ISI_TOKEN_BOT_TELEGRAM_KAMU"
    #define CHAT_ID "ISI_CHAT_ID_KAMU"
    ```
-3. Sesuaikan nilai kalibrasi `batasHujan`, `batasMendung`, dan `durasiPutar` servo (dalam milidetik) sesuai panjang rel/tali jemuran.
+3. Sesuaikan nilai kalibrasi `batasHujan`, `batasMendung`, jadwal `JAM_OTOMATIS_MASUK`, serta `durasiPutar` servo (dalam milidetik) sesuai panjang rel/tali jemuran.
 4. Pilih board **DOIT ESP32 DEVKIT V1** dan port COM yang sesuai, lalu klik **Upload**.
