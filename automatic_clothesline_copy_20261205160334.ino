@@ -35,12 +35,12 @@ int batasHujan   = 2500; // Nilai < 2500 artinya GERIMIS / HUJAN
 int batasMendung = 1500; // Nilai < 1500 artinya MENDUNG / GELAP (LDR 2 kaki ke 3V3)
 
 // ==========================================
-// 4. PENGATURAN SERVO 360 DERAJAT
+// 4. PENGATURAN SERVO 360 DERAJAT (ARAH SUDAH DIBALIK)
 // ==========================================
 int stopMicroseconds = 1500; // Titik tengah mati servo 360
-int putarMasuk       = 0;    // Putar penuh ke satu arah (menarik jemuran)
-int putarKeluar      = 180;  // Putar penuh ke arah sebaliknya (mengeluarkan jemuran)
-int durasiPutar      = 2000; // Lama waktu servo berputar (2000 ms = 2 detik)
+int putarMasuk       = 180;  // Dibalik: Putar penuh untuk menarik jemuran masuk
+int putarKeluar      = 0;    // Dibalik: Putar penuh untuk mengeluarkan jemuran
+int durasiPutar      = 1500; // Lama waktu servo berputar (1500 ms = 1.5 detik)
 
 // ==========================================
 // VARIABEL SISTEM (JANGAN DIUBAH)
