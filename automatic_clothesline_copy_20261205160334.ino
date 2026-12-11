@@ -10,8 +10,8 @@
 // ==========================================
 const char* ssid = "xxx";
 const char* password = "xxx";
-#define BOTtoken "9013104933:AAFQDeZcI9KhXWngM676dRS609s6syZuh2Q"
-#define CHAT_ID "7450401327"
+#define BOTtoken "xxx"
+#define CHAT_ID "xxx"
 
 // ==========================================
 // 2. PENGATURAN WAKTU REAL-TIME (NTP WIB)
