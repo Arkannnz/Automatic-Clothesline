@@ -8,8 +8,8 @@
 // ==========================================
 // 1. PENGATURAN WIFI & TELEGRAM
 // ==========================================
-const char* ssid = "dosenkiller";
-const char* password = "icadahah123r45";
+const char* ssid = "xxx";
+const char* password = "xxx";
 #define BOTtoken "9013104933:AAFQDeZcI9KhXWngM676dRS609s6syZuh2Q"
 #define CHAT_ID "7450401327"
 
